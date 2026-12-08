@@ -1,0 +1,68 @@
+{
+  "time": "2026-12-08T07:24:40.356Z",
+  "electron": "45.6.1",
+  "platform": "win32",
+  "results": [
+    {
+      "name": "Docking selection persists across a complete restart",
+      "passed": true
+    },
+    {
+      "name": "Remote page is sandboxed without Node.js or shell bridge",
+      "passed": true
+    },
+    {
+      "name": "Settings and tray have exactly four parallel docking choices",
+      "passed": true
+    },
+    {
+      "name": "Manual selections dock immediately and retain their direction after dragging; auto can be restored",
+      "passed": true
+    },
+    {
+      "name": "Theme, language and platform controls still work through renderer IPC",
+      "passed": true
+    },
+    {
+      "name": "left: automatic snap, full-length strip, both endpoints activate, outside endpoints do not",
+      "passed": true
+    },
+    {
+      "name": "left: resizing updates the complete strip and hover region",
+      "passed": true
+    },
+    {
+      "name": "right: automatic snap, full-length strip, both endpoints activate, outside endpoints do not",
+      "passed": true
+    },
+    {
+      "name": "right: resizing updates the complete strip and hover region",
+      "passed": true
+    },
+    {
+      "name": "top: automatic snap, full-length strip, both endpoints activate, outside endpoints do not",
+      "passed": true
+    },
+    {
+      "name": "top: resizing updates the complete strip and hover region",
+      "passed": true
+    },
+    {
+      "name": "Moving away from an edge automatically restores floating mode",
+      "passed": true
+    },
+    {
+      "name": "Pin prevents collapse and unpin restores mouse-leave collapse",
+      "passed": true
+    },
+    {
+      "name": "Cookie found from previous run",
+      "passed": true,
+      "informational": true
+    },
+    {
+      "name": "Cookie persistence survives a complete restart",
+      "passed": true
+    }
+  ]
+}

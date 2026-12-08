@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SideAI Beta3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand drag"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-5 3v-3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M8 10h8M8 14h5"/></svg></span><span>SideAI</span><span class="beta">BETA 3</span></div>
+    <div class="current-platform drag"><i id="statusDot"></i><span id="platformName">DeepSeek</span></div>
+    <div class="window-actions">
+      <button id="settingsButton" class="icon-button" aria-label="设置" title="设置"><svg viewBox="0 0 24 24"><path d="m10 3-.6 2.2-1.9 1.1-2.2-.6-2 3.5 1.6 1.6v2.3l-1.6 1.6 2 3.5 2.2-.6 1.9 1.1L10 21h4l.6-2.3 1.9-1.1 2.2.6 2-3.5-1.6-1.6v-2.3l1.6-1.6-2-3.5-2.2.6-1.9-1.1L14 3Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button id="pinButton" class="icon-button" aria-label="固定展开" aria-pressed="false" title="固定展开"><svg viewBox="0 0 24 24"><path d="m9 3 6 0-1 7 4 4v2H6v-2l4-4-1-7ZM12 16v6"/></svg></button>
+    </div>
+  </header>
+
+  <main id="settingsPanel" class="settings-panel" hidden>
+    <div class="page-heading"><div><p class="eyebrow">YOUR DESKTOP, A LITTLE SMARTER</p><h1 data-i18n="settingsTitle">让 AI，随手可及。</h1><p class="subtitle" data-i18n="settingsSubtitle">熟悉的 AI 网页，安静地待在桌面边缘。</p></div><span class="hero-orbit" aria-hidden="true">✦</span></div>
+
+    <section class="section"><div class="section-heading"><h2 data-i18n="platformTitle">AI 平台</h2><span class="small-label" data-i18n="officialPages">官方网页 · 独立登录</span></div><div id="platformGrid" class="platform-grid"></div><p class="help" data-i18n="platformHelp">切换会关闭当前网页；历史对话由平台保存，未发送的内容不会保留。</p></section>
+
+    <section class="section"><div class="section-heading"><h2 data-i18n="appearanceTitle">外观与语言</h2></div>
+      <div class="surface">
+        <div class="option-row"><div><label id="themeLabel" data-i18n="theme">界面主题</label><p data-i18n="themeHelp">适合现在的光线，也适合你。</p></div><div class="segmented" id="themeControl" role="group" aria-labelledby="themeLabel"><button data-theme-choice="light" data-i18n="light">浅色</button><button data-theme-choice="dark" data-i18n="dark">深色</button><button data-theme-choice="system" data-i18n="system">系统</button></div></div>
+        <div class="option-row"><div><label for="language" data-i18n="language">界面语言</label><p data-i18n="languageHelp">同时向网页发送语言偏好。</p></div><select id="language"><option value="zh-CN">简体中文</option><option value="en">English</option></select></div>
+        <div class="option-row"><div><label for="syncWebsite" data-i18n="syncWebsite">同步网页外观与语言</label><p data-i18n="syncHelp">尽量跟随；平台自身设置可能优先。</p></div><input id="syncWebsite" class="switch" type="checkbox" role="switch"></div>
+        <div class="option-row"><div><label for="harmony" data-i18n="harmony">网页视觉协调 · 实验性</label><p data-i18n="harmonyHelp">轻量调整字体、滚动条与选区。</p></div><input id="harmony" class="switch" type="checkbox" role="switch"></div>
+      </div>
+      <div class="sync-note"><span aria-hidden="true">↳</span><p id="syncNote"></p></div>
+    </section>
+
+    <section class="section"><div class="section-heading"><h2 data-i18n="windowTitle">窗口与停靠</h2><span id="dockStatus" class="small-label"></span></div>
+      <div class="surface"><div class="option-row dock-option-row"><div><label id="dockLabel" data-i18n="dock">停靠方式</label><p data-i18n="dockHelp">选择边缘立即停靠；自动识别时随拖动位置切换。</p></div><div id="dockControl" class="segmented dock-options" role="group" aria-labelledby="dockLabel"><button data-dock-mode="left" data-i18n="left">左侧</button><button data-dock-mode="right" data-i18n="right">右侧</button><button data-dock-mode="top" data-i18n="top">顶部</button><button data-dock-mode="auto" data-i18n="automatic">自动识别</button></div></div>
+      <div class="option-row"><div><label for="alwaysOnTop" data-i18n="alwaysOnTop">窗口置顶</label><p data-i18n="alwaysHelp">展开时显示在其他窗口上方。</p></div><input id="alwaysOnTop" class="switch" type="checkbox" role="switch"></div></div>
+      <div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9l-1-2Z"/></svg><p data-i18n="dockTip">鼠标移出后自动收起，触碰边缘即可展开。右上角的图钉可固定窗口；设置面板打开时也遵循收起规则。</p></div>
+    </section>
+
+    <section class="section tools"><button id="reloadButton" class="text-button" data-i18n="reload">刷新当前网页</button><button id="browserButton" class="text-button" data-i18n="browser">在浏览器中打开 ↗</button></section>
+    <footer><span>SideAI <b>Beta3</b></span><span data-i18n="trayHint">退出软件：系统托盘 → 右键 → 退出软件</span></footer>
+    <div class="settings-bottom"><span class="saved"><i></i><span data-i18n="saved">设置自动保存</span></span><button id="doneButton" class="primary-button"><span data-i18n="done">开始使用</span><span aria-hidden="true">↗</span></button></div>
+  </main>
+
+  <main id="pagePlaceholder" class="placeholder" hidden>
+    <div class="placeholder-art"><span>✦</span></div><p class="eyebrow">SIDEAI / BETA 3</p><h1 id="placeholderTitle"></h1><p id="placeholderMessage"></p><code id="errorCode" hidden></code><div id="errorActions" class="error-actions" hidden><button id="retryButton" class="primary-button" data-i18n="retry">重新加载</button><button id="errorBrowserButton" class="secondary-button" data-i18n="browser">在浏览器中打开 ↗</button></div><p id="loadingTip" class="loading-tip" data-i18n="loadingTip">首次加载可能需要一些时间，设置按钮始终可用。</p>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="renderer.js"></script>
+</body></html>

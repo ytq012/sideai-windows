@@ -1,0 +1,47 @@
+{
+  "name": "sideai-beta3",
+  "version": "0.1.0-beta.3",
+  "description": "SideAI · 贴在桌面边缘的 AI 工作台",
+  "main": "src/main.js",
+  "author": "SideAI",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "pack": "electron-builder --win --x64 --dir",
+    "dist": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.sideai.desktop.beta3",
+    "productName": "SideAI Beta3",
+    "copyright": "Copyright © 2026 SideAI",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signExecutable": false,
+      "artifactName": "SideAI-Beta3-Setup-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "SideAI-Beta3-Portable-${arch}.${ext}"
+    }
+  }
+}
